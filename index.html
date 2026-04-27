@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QS Quality Safety – ที่ปรึกษาด้านสารเคมีและวัตถุอันตราย</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a7a4a;
+    --green-light: #22a05e;
+    --green-pale: #e8f5ee;
+    --navy: #1a2e4a;
+    --navy-mid: #243d5c;
+    --navy-light: #e8eef5;
+    --white: #ffffff;
+    --gray-light: #f7f9fc;
+    --gray-mid: #e2e8f0;
+    --gray-text: #64748b;
+    --text-dark: #1a2432;
+    --accent: #0ea86b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--green);
+    box-shadow: 0 2px 20px rgba(26,122,74,0.08);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-badge {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--green), var(--navy));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .logo-text span {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover {
+    background: var(--green-pale);
+    color: var(--green);
+  }
+  .nav-cta {
+    background: var(--green) !important;
+    color: white !important;
+    border-radius: 8px !important;
+  }
+  .nav-cta:hover { background: var(--green-light) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #1a3d2e 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 100px 32px 90px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,122,74,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(14,168,107,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,122,74,0.3);
+    border: 1px solid rgba(34,160,94,0.4);
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: 46px;
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: #6ee7b7; }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 40px;
+    max-width: 580px;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(26,122,74,0.4);
+  }
+  .btn-primary:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(26,122,74,0.5);
+  }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.08);
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 32px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-card h3 {
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .hero-stat:last-child { border-bottom: none; }
+  .hero-stat-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(26,122,74,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .hero-stat-text strong {
+    display: block;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .hero-stat-text span {
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+  }
+
+  /* ===== TRUST BAR ===== */
+  .trust-bar {
+    background: var(--green-pale);
+    border-bottom: 1px solid #c8e6d6;
+    padding: 18px 32px;
+  }
+  .trust-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .trust-item span:first-child { font-size: 18px; }
+
+  /* ===== SECTION WRAPPER ===== */
+  section { padding: 80px 32px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--gray-text);
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  /* ===== WHY US ===== */
+  #why { background: var(--gray-light); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .why-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--gray-mid);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--green), var(--navy));
+    border-radius: 4px 0 0 4px;
+  }
+  .why-card:hover {
+    box-shadow: 0 8px 32px rgba(26,122,74,0.12);
+    transform: translateY(-4px);
+  }
+  .why-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--green-pale);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .why-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .why-card p {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
+  /* ===== SERVICES ===== */
+  #services { background: white; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    margin-top: 48px;
+  }
+  .service-card {
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .service-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 10px 40px rgba(26,122,74,0.1);
+  }
+  .service-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    padding: 28px 32px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .service-num {
+    width: 36px;
+    height: 36px;
+    background: rgba(26,122,74,0.4);
+    border: 1px solid rgba(110,231,183,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .service-header-text h3 {
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .service-header-text p {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+  }
+  .service-body {
+    padding: 24px 32px;
+    background: white;
+  }
+  .service-list {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .service-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .service-list li:last-child { border-bottom: none; }
+  .service-list li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .service-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-pale);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* ===== PACKAGES TABLE ===== */
+  #packages { background: var(--gray-light); }
+  .packages-table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--gray-mid);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    margin-top: 48px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+  }
+  thead tr { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); }
+  thead th {
+    color: white;
+    padding: 16px 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 16px 0 0 0; }
+  thead th:last-child { border-radius: 0 16px 0 0; }
+  tbody tr { border-bottom: 1px solid var(--gray-mid); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--green-pale); }
+  tbody td {
+    padding: 16px 20px;
+    color: var(--text-dark);
+    vertical-align: top;
+  }
+  .pkg-name {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .pkg-scope {
+    font-size: 12px;
+    color: var(--gray-text);
+    line-height: 1.6;
+  }
+  .pkg-price {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .pkg-time {
+    color: var(--navy);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pkg-target {
+    display: inline-flex;
+    background: var(--navy-light);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* ===== INDUSTRIES ===== */
+  #industries { background: white; }
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .industry-card {
+    text-align: center;
+    padding: 28px 16px;
+    background: var(--gray-light);
+    border-radius: 16px;
+    border: 1.5px solid var(--gray-mid);
+    transition: all 0.25s;
+  }
+  .industry-card:hover {
+    background: var(--green-pale);
+    border-color: var(--green);
+    transform: translateY(-4px);
+  }
+  .industry-icon { font-size: 34px; margin-bottom: 12px; }
+  .industry-card p {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+
+  /* ===== PROCESS ===== */
+  #process { background: linear-gradient(135deg, var(--navy) 0%, #1a3d2e 100%); }
+  #process .section-label { color: #6ee7b7; }
+  #process .section-title { color: white; }
+  #process .section-desc { color: rgba(255,255,255,0.65); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: calc(10% + 16px);
+    right: calc(10% + 16px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), #6ee7b7);
+    z-index: 0;
+  }
+  .process-step { text-align: center; padding: 0 8px; position: relative; z-index: 1; }
+  .step-circle {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 20px rgba(26,122,74,0.4);
+  }
+  .process-step h4 {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .process-step p {
+    color: rgba(255,255,255,0.6);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .step-result {
+    display: inline-block;
+    background: rgba(26,122,74,0.3);
+    color: #6ee7b7;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 10px;
+    border: 1px solid rgba(110,231,183,0.2);
+  }
+
+  /* ===== FAQ ===== */
+  #faq { background: var(--gray-light); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--gray-mid);
+  }
+  .faq-q {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .faq-q-badge {
+    width: 28px;
+    height: 28px;
+    background: var(--green);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .faq-q h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .faq-a {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.75;
+    padding-left: 40px;
+  }
+
+  /* ===== CONTACT/CTA ===== */
+  #contact { background: white; }
+  .cta-box {
+    background: linear-gradient(135deg, var(--navy), #1a3d2e);
+    border-radius: 24px;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(26,122,74,0.3), transparent 70%);
+  }
+  .cta-box h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-box p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'Sarabun', sans-serif;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-green { background: var(--green); color: white; box-shadow: 0 4px 20px rgba(26,122,74,0.4); }
+  .cta-green:hover { background: var(--green-light); transform: translateY(-2px); }
+  .cta-white { background: white; color: var(--navy); }
+  .cta-white:hover { background: #f0fdf4; transform: translateY(-2px); }
+  .cta-ghost { background: rgba(255,255,255,0.1); color: white; border: 1.5px solid rgba(255,255,255,0.3); }
+  .cta-ghost:hover { background: rgba(255,255,255,0.18); }
+
+  /* ===== COMPLIANCE STRIP ===== */
+  .compliance-strip {
+    background: var(--green-pale);
+    border: 1px solid #c8e6d6;
+    border-radius: 16px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .compliance-icon { font-size: 36px; }
+  .compliance-text strong {
+    display: block;
+    font-size: 16px;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .compliance-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .badge {
+    background: white;
+    border: 1px solid #c8e6d6;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    padding: 40px 32px;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+  .footer-logo { margin-bottom: 10px; font-size: 20px; font-weight: 800; color: white; }
+
+  /* ===== CMS PANEL ===== */
+  #cms-toggle-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 30px rgba(26,46,74,0.35);
+    font-family: 'Sarabun', sans-serif;
+    transition: all 0.2s;
+  }
+  #cms-toggle-btn:hover {
+    background: var(--green);
+    transform: translateY(-2px);
+  }
+  #cms-panel {
+    display: none;
+    position: fixed;
+    top: 0; right: 0;
+    width: 420px; height: 100vh;
+    background: white;
+    z-index: 99999;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    overflow-y: auto;
+    border-left: 3px solid var(--green);
+  }
+  .cms-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    color: white;
+    padding: 24px 24px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .cms-header h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .cms-header p { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .cms-close {
+    position: absolute;
+    top: 18px; right: 18px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .cms-close:hover { background: rgba(255,255,255,0.2); }
+  .cms-body { padding: 24px; }
+  .cms-section {
+    background: var(--gray-light);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--gray-mid);
+  }
+  .cms-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cms-field { margin-bottom: 14px; }
+  .cms-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .cms-field input,
+  .cms-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Sarabun', sans-serif;
+    color: var(--text-dark);
+    transition: border 0.2s;
+    background: white;
+    resize: vertical;
+  }
+  .cms-field input:focus,
+  .cms-field textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(26,122,74,0.08);
+  }
+  .cms-apply-btn {
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    font-family: 'Sarabun', sans-serif;
+    transition: background 0.2s;
+  }
+  .cms-apply-btn:hover { background: var(--green-light); }
+  .cms-divider { border: none; border-top: 1px solid var(--gray-mid); margin: 20px 0; }
+  .cms-saved-badge {
+    display: none;
+    background: var(--green-pale);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 10px;
+    border: 1px solid #c8e6d6;
+  }
+  .cms-export-btn {
+    width: 100%;
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .cms-export-btn:hover { background: var(--green); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .hero h1 { font-size: 32px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .cta-box { padding: 40px 24px; }
+    #cms-panel { width: 100%; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-badge">QS</div>
+      <div class="logo-text">
+        <strong id="cms-logo-name">QS Quality Safety</strong>
+        <span id="cms-logo-tagline">Chemical & Hazmat Consultant</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#why">จุดเด่น</a></li>
+      <li><a href="#services">บริการ</a></li>
+      <li><a href="#packages">แพ็กเกจ</a></li>
+      <li><a href="#industries">อุตสาหกรรม</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">ติดต่อเรา</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">⚗️ ที่ปรึกษาเชี่ยวชาญเฉพาะด้าน</div>
+      <h1 id="cms-hero-title">ที่ปรึกษาด้านการบริหารจัดการ<span>สารเคมีและวัตถุอันตราย</span></h1>
+      <p class="hero-sub" id="cms-hero-sub">มั่นใจการปฏิบัติตามกฎหมาย ลดความเสี่ยง เพิ่มความปลอดภัยอย่างยั่งยืน</p>
+      <p class="hero-desc" id="cms-hero-desc">เราช่วยให้องค์กรของคุณปฏิบัติตามข้อกำหนดของกระทรวงอุตสาหกรรม และกรมสวัสดิการและคุ้มครองแรงงาน พร้อมมาตรฐานสากลด้านสารเคมีและวัตถุอันตรายอย่างครบถ้วนและตรวจสอบได้จริง</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">📞 ปรึกษาฟรี</a>
+        <a href="#services" class="btn-outline">ดูบริการทั้งหมด →</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>บริการหลักของเรา</h3>
+      <div class="hero-stat">
+        <div class="hero-stat-icon">📋</div>
+        <div class="hero-stat-text">
+          <strong>Chemical Compliance Review</strong>
+          <span>ตรวจ SDS / ฉลาก GHS / ทะเบียนสารเคมี</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-icon">⚙️</div>
+        <div class="hero-stat-text">
+          <strong>Management System</strong>
+          <span>จัดระบบบริหารจัดการสารเคมีองค์กร</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-icon">🚢</div>
+        <div class="hero-stat-text">
+          <strong>IMDG Consulting</strong>
+          <span>ที่ปรึกษาการขนส่งวัตถุอันตราย</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-icon">🎓</div>
+        <div class="hero-stat-text">
+          <strong>Training & Development</strong>
+          <span>อบรมพนักงานตามบทบาทหน้าที่</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-icon">🔄</div>
+        <div class="hero-stat-text">
+          <strong>Annual Advisory</strong>
+          <span>ที่ปรึกษาประจำตลอดปี</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span>🏛️</span><span>กระทรวงอุตสาหกรรม</span></div>
+    <div class="trust-item"><span>🛡️</span><span>กรมสวัสดิการและคุ้มครองแรงงาน</span></div>
+    <div class="trust-item"><span>🌐</span><span>GHS International Standard</span></div>
+    <div class="trust-item"><span>🚢</span><span>IMDG Code Compliant</span></div>
+    <div class="trust-item"><span>✅</span><span>ปรึกษาฟรีเบื้องต้น</span></div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <p class="section-label">ทำไมต้องเลือกเรา</p>
+    <h2 class="section-title">จุดเด่นที่ทำให้เราแตกต่าง</h2>
+    <p class="section-desc">เราไม่ใช่แค่ที่ปรึกษาที่ส่งเอกสาร แต่ช่วยให้องค์กรเข้าใจและปฏิบัติตามกฎหมายได้จริง</p>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">🏭</div>
+        <h3>เชี่ยวชาญกฎหมายกระทรวงอุตสาหกรรม</h3>
+        <p>เข้าใจลึกซึ้งในพระราชบัญญัติวัตถุอันตรายและประกาศที่เกี่ยวข้องทุกฉบับ พร้อมอัปเดตอย่างต่อเนื่อง</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">👷</div>
+        <h3>ครอบคลุมข้อกำหนด กสร.</h3>
+        <p>เข้าใจข้อกำหนดด้านความปลอดภัยและอาชีวอนามัยตามกรมสวัสดิการและคุ้มครองแรงงานอย่างครบถ้วน</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🌐</div>
+        <h3>เชื่อมโยงมาตรฐานสากล GHS/IMDG</h3>
+        <p>เชื่อมโยงกฎหมายไทยกับมาตรฐานสากล GHS และ IMDG Code ให้องค์กรพร้อมรับการตรวจทุกระดับ</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🎯</div>
+        <h3>คำแนะนำที่ใช้ได้จริง</h3>
+        <p>ไม่ใช่แค่รายงาน แต่ให้คำแนะนำที่ปฏิบัติได้จริง พร้อมแผนการดำเนินงานที่ชัดเจนและวัดผลได้</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">⚡</div>
+        <h3>ลดความเสี่ยงได้เป็นรูปธรรม</h3>
+        <p>ลดความเสี่ยงค่าปรับ อุบัติเหตุ และการหยุดดำเนินงาน ด้วยระบบที่วางแผนไว้อย่างรอบคอบ</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">📦</div>
+        <h3>มีแพ็กเกจสำหรับทุกขนาดองค์กร</h3>
+        <p>ตั้งแต่ SME จนถึงโรงงานขนาดใหญ่ มีแพ็กเกจที่เหมาะสมและคุ้มค่าสำหรับทุกความต้องการ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">บริการของเรา</p>
+    <h2 class="section-title">บริการที่ปรึกษาครบวงจร</h2>
+    <p class="section-desc">ครอบคลุมทุกด้านของการบริหารจัดการสารเคมีและวัตถุอันตราย ตั้งแต่ตรวจสอบจนถึงอบรม</p>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-header">
+          <div class="service-num">01</div>
+          <div class="service-header-text">
+            <h3>Chemical Compliance & Legal Review</h3>
+            <p>ตรวจสอบความถูกต้องด้านกฎหมายสารเคมี</p>
+          </div>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>ตรวจ SDS / ฉลาก GHS / ทะเบียนสารเคมี</li>
+            <li>เทียบข้อกำหนดตามกฎหมายกระทรวงอุตสาหกรรม</li>
+            <li>ตรวจความสอดคล้องด้านความปลอดภัยตามกฎหมายแรงงาน</li>
+            <li>รายงานสรุปความเสี่ยงและแนวทางแก้ไขที่ปฏิบัติได้จริง</li>
+          </ul>
+          <span class="service-tag">🎯 เหมาะสำหรับองค์กรก่อนรับการตรวจจากภาครัฐ</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-header">
+          <div class="service-num">02</div>
+          <div class="service-header-text">
+            <h3>Chemical Management System</h3>
+            <p>จัดระบบบริหารจัดการสารเคมีในองค์กร</p>
+          </div>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>จัดทำระบบทะเบียนสารเคมี (Chemical Inventory)</li>
+            <li>จัดทำขั้นตอนการจัดเก็บ ใช้งาน และกำจัดสารเคมี</li>
+            <li>จัดโครงสร้างเอกสารรองรับการตรวจ</li>
+            <li>คำแนะนำปรับปรุงพื้นที่และการจัดเก็บจริง</li>
+          </ul>
+          <span class="service-tag">🏭 ระบบเป็นมาตรฐาน ตรวจสอบได้ พร้อมตรวจทุกเวลา</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-header">
+          <div class="service-num">03</div>
+          <div class="service-header-text">
+            <h3>Dangerous Goods & IMDG Consulting</h3>
+            <p>ที่ปรึกษาการขนส่งวัตถุอันตราย</p>
+          </div>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>ตรวจการจัดประเภทวัตถุอันตราย (UN No., PSN)</li>
+            <li>ตรวจเอกสารขนส่ง (DGD) และการติดฉลาก/ป้าย</li>
+            <li>คำแนะนำการจัดเก็บและแยกเก็บ</li>
+            <li>รองรับข้อกำหนด IMDG Code และหน่วยงานที่เกี่ยวข้อง</li>
+          </ul>
+          <span class="service-tag">🚢 ผู้นำเข้า–ส่งออก โลจิสติกส์ คลังสินค้า ท่าเรือ</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-header">
+          <div class="service-num">04</div>
+          <div class="service-header-text">
+            <h3>Training & Competency Development</h3>
+            <p>อบรมพนักงานตามหน้าที่งาน</p>
+          </div>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>GHS & SDS การใช้งานจริง</li>
+            <li>การจัดการสารเคมีและวัตถุอันตราย</li>
+            <li>IMDG Code ตาม Function งาน</li>
+            <li>เอกสารและใบรับรองใช้เป็นหลักฐานตามกฎหมาย</li>
+          </ul>
+          <span class="service-tag">🎓 In-house / Online / Customized</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-up" style="grid-column: 1 / -1;">
+        <div class="service-header">
+          <div class="service-num">05</div>
+          <div class="service-header-text">
+            <h3>Annual Advisory Service</h3>
+            <p>ที่ปรึกษาประจำด้านสารเคมีตลอดปี</p>
+          </div>
+        </div>
+        <div class="service-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <ul class="service-list">
+            <li>Update กฎหมายและข้อกำหนดใหม่ตลอดปี</li>
+            <li>ตรวจเอกสารและระบบเป็นระยะ</li>
+          </ul>
+          <ul class="service-list">
+            <li>ให้คำปรึกษาเมื่อเกิดเหตุฉุกเฉิน</li>
+            <li>ลดภาระการติดตามกฎหมายขององค์กร</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES TABLE -->
+<section id="packages">
+  <div class="container">
+    <p class="section-label">แพ็กเกจบริการ</p>
+    <h2 class="section-title">ตารางแพ็กเกจและราคา</h2>
+    <p class="section-desc">มีแพ็กเกจให้เลือกตามขนาดองค์กรและความต้องการ ตั้งแต่ SME จนถึงองค์กรขนาดใหญ่</p>
+    <div class="packages-table-wrap fade-up">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ชื่อแพ็กเกจ</th>
+            <th>กลุ่มลูกค้า</th>
+            <th>ขอบเขตหลัก</th>
+            <th>ระยะเวลา</th>
+            <th>ราคาโดยประมาณ (บาท)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><div class="pkg-name">Starter</div><div class="pkg-scope">ตรวจเอกสาร & กฎหมาย</div></td>
+            <td><span class="pkg-target">SME / บริษัทเริ่มต้น</span></td>
+            <td class="pkg-scope">ตรวจ SDS 1–10 รายการ, ตรวจฉลาก GHS, เทียบข้อกำหนดกฎหมาย, รายงานจุดเสี่ยง</td>
+            <td class="pkg-time">5–7 วัน</td>
+            <td class="pkg-price">15,000 – 45,000</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><div class="pkg-name">Compliance</div><div class="pkg-scope">จัดระบบสารเคมี</div></td>
+            <td><span class="pkg-target">โรงงาน / คลังสินค้า</span></td>
+            <td class="pkg-scope">สำรวจสารเคมีทั้งหมด, จัดทำ Chemical Inventory, ตรวจ SDS/ฉลาก, จัดทำขั้นตอนจัดการ</td>
+            <td class="pkg-time">1–2 เดือน</td>
+            <td class="pkg-price">80,000 – 220,000</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><div class="pkg-name">Transport & IMDG</div><div class="pkg-scope">วัตถุอันตรายขนส่ง</div></td>
+            <td><span class="pkg-target">นำเข้า–ส่งออก / โลจิสติกส์</span></td>
+            <td class="pkg-scope">จัดประเภทวัตถุอันตราย, ตรวจ UN No./PSN, ตรวจเอกสาร DGD, คำแนะนำ IMDG Code ล่าสุด</td>
+            <td class="pkg-time">7–14 วัน</td>
+            <td class="pkg-price">20,000 – 100,000</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><div class="pkg-name">Training</div><div class="pkg-scope">อบรมภายในองค์กร</div></td>
+            <td><span class="pkg-target">โรงงาน / คลังสินค้า</span></td>
+            <td class="pkg-scope">GHS & SDS, การจัดการสารเคมี, IMDG Code ตามหน้าที่งาน, เอกสาร + ใบรับรอง</td>
+            <td class="pkg-time">1–2 วัน</td>
+            <td class="pkg-price">25,000 – 70,000</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><div class="pkg-name">Annual Retainer</div><div class="pkg-scope">ที่ปรึกษารายปี</div></td>
+            <td><span class="pkg-target">ผู้ใช้สารเคมีต่อเนื่อง</span></td>
+            <td class="pkg-scope">Update กฎหมายทั้งปี, ตรวจเอกสาร/ระบบ, ให้คำปรึกษาเหตุฉุกเฉิน, Audit ระบบ</td>
+            <td class="pkg-time">12 เดือน</td>
+            <td class="pkg-price">120,000 – 350,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="container">
+    <p class="section-label">อุตสาหกรรมที่เราให้บริการ</p>
+    <h2 class="section-title">เราดูแลธุรกิจของคุณ</h2>
+    <p class="section-desc">มีประสบการณ์กับหลากหลายอุตสาหกรรมที่เกี่ยวข้องกับสารเคมีและวัตถุอันตราย</p>
+    <div class="industries-grid">
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🏭</div>
+        <p>โรงงานอุตสาหกรรม</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">📦</div>
+        <p>คลังสินค้าและโลจิสติกส์</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🚢</div>
+        <p>นำเข้า–ส่งออก / ท่าเรือ</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">⚗️</div>
+        <p>พลังงาน เคมี สี เรซิน</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🏛️</div>
+        <p>องค์กรรอรับการตรวจภาครัฐ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <p class="section-label">กระบวนการทำงาน</p>
+    <h2 class="section-title">ขั้นตอนการให้คำปรึกษา</h2>
+    <p class="section-desc">กระบวนการที่ชัดเจนและตรวจสอบได้ทุกขั้นตอน เพื่อผลลัพธ์ที่ยั่งยืน</p>
+    <div class="process-steps">
+      <div class="process-step fade-up">
+        <div class="step-circle">🔍</div>
+        <h4>ประเมินสถานะ</h4>
+        <p>ตรวจเอกสารและการปฏิบัติงานจริง</p>
+        <span class="step-result">เห็นภาพรวมความเสี่ยง</span>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-circle">⚖️</div>
+        <h4>วิเคราะห์กฎหมาย</h4>
+        <p>เทียบข้อกำหนดที่เกี่ยวข้องทั้งหมด</p>
+        <span class="step-result">เข้าใจว่าต้องแก้ไขอะไร</span>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-circle">🏗️</div>
+        <h4>ออกแบบระบบ</h4>
+        <p>จัดระบบที่เหมาะกับองค์กร</p>
+        <span class="step-result">ระบบที่ใช้งานได้จริง</span>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-circle">🎓</div>
+        <h4>ถ่ายทอดความรู้</h4>
+        <p>อบรมและให้คำแนะนำพนักงาน</p>
+        <span class="step-result">ลด Human Error</span>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-circle">📊</div>
+        <h4>ติดตามผล</h4>
+        <p>ให้คำปรึกษาต่อเนื่องตลอดปี</p>
+        <span class="step-result">ความมั่นใจระยะยาว</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label">คำถามที่พบบ่อย</p>
+    <h2 class="section-title">FAQ</h2>
+    <p class="section-desc">คำตอบสำหรับคำถามที่ลูกค้าถามบ่อยที่สุด</p>
+    <div class="faq-grid">
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <div class="faq-q-badge">Q</div>
+          <h4>ใช้ที่ปรึกษาแล้วต้องเปลี่ยนระบบทั้งหมดหรือไม่?</h4>
+        </div>
+        <p class="faq-a">ไม่จำเป็น เราจะประเมินระบบเดิมและปรับเฉพาะจุดที่ไม่สอดคล้องกฎหมาย โดยรักษาสิ่งที่ดีอยู่แล้วเอาไว้</p>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <div class="faq-q-badge">Q</div>
+          <h4>บริการนี้ช่วยเรื่องการตรวจจากรัฐอย่างไร?</h4>
+        </div>
+        <p class="faq-a">ช่วยเตรียมเอกสาร ระบบ และแนวทางปฏิบัติให้พร้อมและตรวจสอบได้ ลดความเสี่ยงจากการพบข้อบกพร่องระหว่างการตรวจ</p>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <div class="faq-q-badge">Q</div>
+          <h4>เหมาะกับบริษัทขนาดเล็กหรือไม่?</h4>
+        </div>
+        <p class="faq-a">เหมาะมาก มีแพ็กเกจเฉพาะสำหรับ SME และองค์กรเริ่มต้น ราคาเหมาะสมและคุ้มค่าเมื่อเทียบกับความเสี่ยงที่ลดได้</p>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <div class="faq-q-badge">Q</div>
+          <h4>อบรมใช้เป็นหลักฐานตามกฎหมายได้หรือไม่?</h4>
+        </div>
+        <p class="faq-a">ได้ มีเอกสารและบันทึกการอบรมรองรับ ใช้เป็นหลักฐานแสดงต่อหน่วยงานภาครัฐได้ตามที่กฎหมายกำหนด</p>
+      </div>
+    </div>
+
+    <div class="compliance-strip fade-up">
+      <div class="compliance-icon">🔐</div>
+      <div class="compliance-text">
+        <strong>เราให้คำปรึกษาโดยอ้างอิงกฎหมายและมาตรฐานที่เชื่อถือได้</strong>
+        <div class="compliance-badges">
+          <span class="badge">กระทรวงอุตสาหกรรม</span>
+          <span class="badge">กรมสวัสดิการและคุ้มครองแรงงาน</span>
+          <span class="badge">GHS International</span>
+          <span class="badge">IMDG Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <h2 id="cms-cta-title">พร้อมลดความเสี่ยงด้านสารเคมีขององค์กรคุณหรือยัง?</h2>
+      <p id="cms-cta-desc">ติดต่อเราเพื่อรับคำปรึกษาและประเมินความเสี่ยงเบื้องต้น ฟรี ไม่มีข้อผูกมัด</p>
+      <div class="cta-buttons">
+        <button class="cta-btn cta-green" onclick="alert('กรุณาเพิ่มเบอร์โทรศัพท์ในหน้า CMS')">📞 โทรปรึกษาฟรี</button>
+        <button class="cta-btn cta-white" onclick="alert('กรุณาเพิ่มอีเมลในหน้า CMS')">📧 ส่งอีเมลหาเรา</button>
+        <button class="cta-btn cta-ghost" onclick="alert('กรุณาเพิ่มข้อมูลติดต่อในหน้า CMS')">📄 ขอใบเสนอราคา</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" id="cms-footer-name">QS Quality Safety</div>
+  <p id="cms-footer-desc">ที่ปรึกษาด้านการบริหารจัดการสารเคมีและวัตถุอันตราย</p>
+  <p style="margin-top: 8px; font-size: 12px;">© 2025 QS Quality Safety. All Rights Reserved.</p>
+</footer>
+
+<!-- CMS TOGGLE BUTTON -->
+<button id="cms-toggle-btn" onclick="toggleCMS()">⚙️ แก้ไขเนื้อหา (CMS)</button>
+
+<!-- CMS PANEL -->
+<div id="cms-panel">
+  <div class="cms-header">
+    <h2>⚙️ CMS หลังบ้าน</h2>
+    <p>แก้ไขข้อความและข้อมูลเว็บไซต์</p>
+    <button class="cms-close" onclick="toggleCMS()">✕</button>
+  </div>
+  <div class="cms-body">
+
+    <!-- BRAND INFO -->
+    <div class="cms-section">
+      <div class="cms-section-title">🏢 ข้อมูลแบรนด์</div>
+      <div class="cms-field">
+        <label>ชื่อบริษัท (แสดงในโลโก้)</label>
+        <input type="text" id="input-logo-name" value="QS Quality Safety">
+      </div>
+      <div class="cms-field">
+        <label>Tagline (ใต้โลโก้)</label>
+        <input type="text" id="input-logo-tagline" value="Chemical & Hazmat Consultant">
+      </div>
+      <div class="cms-field">
+        <label>Footer ชื่อบริษัท</label>
+        <input type="text" id="input-footer-name" value="QS Quality Safety">
+      </div>
+      <div class="cms-field">
+        <label>Footer คำบรรยาย</label>
+        <input type="text" id="input-footer-desc" value="ที่ปรึกษาด้านการบริหารจัดการสารเคมีและวัตถุอันตราย">
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="cms-section">
+      <div class="cms-section-title">🦸 Hero Section</div>
+      <div class="cms-field">
+        <label>หัวข้อหลัก (Hero Title)</label>
+        <textarea id="input-hero-title" rows="2">ที่ปรึกษาด้านการบริหารจัดการสารเคมีและวัตถุอันตราย</textarea>
+      </div>
+      <div class="cms-field">
+        <label>หัวข้อรอง (Sub-headline)</label>
+        <input type="text" id="input-hero-sub" value="มั่นใจการปฏิบัติตามกฎหมาย ลดความเสี่ยง เพิ่มความปลอดภัยอย่างยั่งยืน">
+      </div>
+      <div class="cms-field">
+        <label>คำอธิบาย Hero</label>
+        <textarea id="input-hero-desc" rows="3">เราช่วยให้องค์กรของคุณปฏิบัติตามข้อกำหนดของกระทรวงอุตสาหกรรม และกรมสวัสดิการและคุ้มครองแรงงาน พร้อมมาตรฐานสากลด้านสารเคมีและวัตถุอันตรายอย่างครบถ้วนและตรวจสอบได้จริง</textarea>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="cms-section">
+      <div class="cms-section-title">📞 ข้อมูลติดต่อ</div>
+      <div class="cms-field">
+        <label>เบอร์โทรศัพท์</label>
+        <input type="text" id="input-phone" placeholder="เช่น 02-xxx-xxxx">
+      </div>
+      <div class="cms-field">
+        <label>อีเมล</label>
+        <input type="text" id="input-email" placeholder="เช่น info@qssafety.com">
+      </div>
+      <div class="cms-field">
+        <label>LINE ID</label>
+        <input type="text" id="input-line" placeholder="เช่น @qssafety">
+      </div>
+      <div class="cms-field">
+        <label>Facebook Page URL</label>
+        <input type="text" id="input-facebook" placeholder="เช่น https://facebook.com/...">
+      </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div class="cms-section">
+      <div class="cms-section-title">🎯 CTA ท้ายหน้า</div>
+      <div class="cms-field">
+        <label>หัวข้อ CTA</label>
+        <input type="text" id="input-cta-title" value="พร้อมลดความเสี่ยงด้านสารเคมีขององค์กรคุณหรือยัง?">
+      </div>
+      <div class="cms-field">
+        <label>คำบรรยาย CTA</label>
+        <input type="text" id="input-cta-desc" value="ติดต่อเราเพื่อรับคำปรึกษาและประเมินความเสี่ยงเบื้องต้น ฟรี ไม่มีข้อผูกมัด">
+      </div>
+    </div>
+
+    <button class="cms-apply-btn" onclick="applyChanges()">✅ บันทึกและอัปเดตเว็บ</button>
+    <div class="cms-saved-badge" id="saved-badge">✅ บันทึกเรียบร้อยแล้ว!</div>
+
+    <hr class="cms-divider">
+
+    <div class="cms-section">
+      <div class="cms-section-title">💾 Export ไฟล์</div>
+      <p style="font-size: 12px; color: var(--gray-text); margin-bottom: 12px;">ดาวน์โหลดไฟล์ HTML ที่แก้ไขแล้วเพื่อนำไปใช้งาน</p>
+      <button class="cms-export-btn" onclick="exportHTML()">⬇️ ดาวน์โหลด HTML ที่แก้ไขแล้ว</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ===== CMS TOGGLE =====
+  function toggleCMS() {
+    const panel = document.getElementById('cms-panel');
+    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+  }
+
+  // ===== APPLY CMS CHANGES =====
+  function applyChanges() {
+    const map = {
+      'input-logo-name': 'cms-logo-name',
+      'input-logo-tagline': 'cms-logo-tagline',
+      'input-footer-name': 'cms-footer-name',
+      'input-footer-desc': 'cms-footer-desc',
+      'input-hero-title': 'cms-hero-title',
+      'input-hero-sub': 'cms-hero-sub',
+      'input-hero-desc': 'cms-hero-desc',
+      'input-cta-title': 'cms-cta-title',
+      'input-cta-desc': 'cms-cta-desc',
+    };
+    for (const [inputId, targetId] of Object.entries(map)) {
+      const val = document.getElementById(inputId).value.trim();
+      if (val) document.getElementById(targetId).textContent = val;
+    }
+
+    // Update contact buttons
+    const phone = document.getElementById('input-phone').value;
+    const email = document.getElementById('input-email').value;
+    if (phone) {
+      document.querySelectorAll('.cta-green')[0].onclick = () => window.open('tel:' + phone.replace(/-/g,''));
+    }
+    if (email) {
+      document.querySelectorAll('.cta-white')[0].onclick = () => window.open('mailto:' + email);
+    }
+
+    const badge = document.getElementById('saved-badge');
+    badge.style.display = 'block';
+    setTimeout(() => badge.style.display = 'none', 3000);
+  }
+
+  // ===== EXPORT HTML =====
+  function exportHTML() {
+    const content = document.documentElement.outerHTML;
+    const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'QS_Quality_Safety_Website.html';
+    a.click();
+  }
+
+  // ===== SCROLL ANIMATIONS =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
